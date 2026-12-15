@@ -1,6 +1,6 @@
 # Cypher Tutor
 
-[Open in GitHub Codespaces](https://codespaces.new/gitwithsaksham/Ai-agent) · [View the tutor notebook](00-Workshop-Tutor.ipynb)
+[Live lesson browser](https://gitwithsaksham.github.io/Ai-agent/) · [Open in GitHub Codespaces](https://codespaces.new/gitwithsaksham/Ai-agent) · [View tutor notebook](00-Workshop-Tutor.ipynb)
 
 Open this repository in GitHub Codespaces. Wait for setup to finish, then open 00-Workshop-Tutor.ipynb and click Run All. Select Cypher 2026 Workshop if prompted. Ask "What does the agent loop do in module 1?" to see local passages without signing in. Stop the Codespace when done to conserve usage.
 

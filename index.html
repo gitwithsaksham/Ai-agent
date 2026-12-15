@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cypher Tutor · AI agent workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#162c2a;font:16px/1.55 system-ui}main{max-width:1080px;margin:auto;padding:0 5% 60px}nav,header,section{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav{padding:23px 0;border-bottom:1px solid #bbc9bf}a{color:inherit;text-decoration:none}nav a:hover,footer a{text-decoration:underline}b{font-size:20px;letter-spacing:-1px}b i{background:#164d44;padding:4px 10px;color:#daff7b;border-radius:9px;margin-right:9px}header{padding:50px 0 28px}h1{font:normal clamp(42px,6vw,68px)/1.05 Georgia;letter-spacing:-2px;margin:12px 0}p{margin:8px 0;color:#465c56}small{font:600 12px monospace;letter-spacing:1.5px;color:#346f61}.cta{background:#124a40;color:white;padding:14px 20px;border-radius:10px;font-weight:600}.cta:hover{background:#236959}input{width:100%;font:inherit;border:1px solid #9bad9f;border-radius:12px;padding:17px 20px;background:white;color:inherit}section{margin:22px 0 14px}h2{font-size:20px;margin:0}#grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}article{padding:20px 23px;border-radius:14px;border:1px solid #d7ded5;background:#fff}article a{display:flex;align-items:center;gap:14px;font-size:18px;font-weight:650}article a:hover{color:#137966}article span{margin-left:auto}article small{background:#e3f6cc;border-radius:8px;padding:6px 9px}article p{font-size:14px;overflow-wrap:anywhere}footer{margin-top:30px;font-size:14px}
+</style>
+<main><nav><b><i>↗</i>Cypher Tutor</b><a href="https://github.com/gitwithsaksham/Ai-agent">GitHub repository ↗</a></nav>
+<header><div><small>AI AGENT WORKSHOP &nbsp; / &nbsp; 01 – 08</small><h1>Build your first agent.</h1><p>Search the lessons or run the interactive Python tutor in Codespaces.</p></div><a class="cta" href="https://codespaces.new/gitwithsaksham/Ai-agent">Open Codespaces ↗</a></header>
+<input type="search" aria-label="Search all lessons" placeholder="Search all lessons, e.g. agent loop, memory, tools…" id="search">
+<section><h2 id="count" aria-live="polite">All eight lessons</h2><small>JUPYTER NOTEBOOKS</small></section><div id="grid"></div>
+<footer><strong>Want to chat?</strong> Open <a href="https://github.com/gitwithsaksham/Ai-agent/blob/main/00-Workshop-Tutor.ipynb">00-Workshop-Tutor.ipynb</a> in Codespaces and choose Run All. Search works without credentials. For generated answers, follow the <a href="https://github.com/gitwithsaksham/Ai-agent#optional-azure-foundry-chat">private key setup</a>.<p>Adapted from <a href="https://monuminu.github.io/Cypher-workshop26/">Cypher Workshop 2026</a>.</p></footer></main>
+<script>
+const files=["01-first-agent.ipynb","02-tools.ipynb","03-context-engineering.ipynb","04-agent-harness.ipynb","05-orchestration.ipynb","06-evaluation.ipynb","07-operationalize.ipynb","08-capstone.ipynb"], titles=['Your first agent','Tools and function calling','Context engineering','The agent harness','Multi-agent orchestration','Evaluation and optimization','Operationalizing agents','Capstone and hosting'], summaries=['Build a chat agent and explore the agent loop.','Define Python functions and connect tools with MCP.','Carry context across turns with sessions and memory.','Give an agent planning and task management tools.','Connect specialist agents into workflows.','Test responses against a dataset and measure quality.','Trace requests and add middleware and guardrails.','Build a trip planner and explore hosting options.'];
+const grid=document.querySelector('#grid'), search=document.querySelector('#search'), count=document.querySelector('#count');
+const lessons=files.map((f,i)=>({f,title:titles[i],summary:summaries[i],text:'',i}));
+function draw(){
+const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+grid.replaceChildren();
+for(const l of lessons){
+const hay=[l.title,l.summary,l.text].join(' ').toLowerCase();
+if(!terms.every(t=>hay.includes(t)))continue;
+const card=document.createElement('article'),link=document.createElement('a'),num=document.createElement('small'),arrow=document.createElement('span'),desc=document.createElement('p');
+num.textContent='0'+(l.i+1);arrow.textContent='↗';link.href='https://github.com/gitwithsaksham/Ai-agent/blob/main/'+l.f;link.append(num,l.title,arrow);
+const pos=terms.length?l.text.toLowerCase().indexOf(terms[0]):-1;
+desc.textContent=pos<0?l.summary:(pos>45?'…':'')+l.text.slice(Math.max(0,pos-45),pos+130)+'…';
+card.append(link,desc);grid.append(card)}
+count.textContent=terms.length?(grid.childElementCount?grid.childElementCount+' matching lesson'+(grid.childElementCount===1?'':'s'):'No matches. Try a shorter topic.'):'All eight lessons'}
+search.oninput=draw;draw();
+Promise.all(lessons.map(async l=>{const n=await (await fetch(l.f)).json();l.text=n.cells.filter(c=>c.cell_type==='markdown').map(c=>c.source.join('')).join(' ').replace(/[#*\x60]/g,'').replace(/\s+/g,' ')})).then(draw).catch(()=>{search.placeholder='Search lesson titles and summaries';draw()})
+</script></html>
